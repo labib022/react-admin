@@ -1,0 +1,11 @@
+export { default as Calendar } from './Calendar';
+export { default as Chat } from './Chat';
+export { default as Email } from './Email';
+export { default as FileManager } from './FileManager';
+export { default as Projects } from './Projects';
+export { default as Kanban } from './Kanban';
+export { default as Invoices } from './Invoices';
+export { default as InvoiceDetails } from './InvoiceDetails';
+export { default as InvoiceCreate } from './InvoiceCreate';
+export { default as UserContacts } from './UserContacts';
+export { default as UserProfile } from './UserProfile';

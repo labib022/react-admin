@@ -1,0 +1,251 @@
+import React, { Suspense, lazy } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { VerticalLayout, AuthLayout } from '@/components/layout';
+import PlaceholderPage from '@/pages/common/PlaceholderPage';
+
+// Lazy load pages
+const Dashboard = lazy(() => import('@/pages/dashboard/Dashboard'));
+
+// Apps
+const Calendar = lazy(() => import('@/pages/apps/Calendar'));
+const Chat = lazy(() => import('@/pages/apps/Chat'));
+const Email = lazy(() => import('@/pages/apps/Email'));
+const FileManager = lazy(() => import('@/pages/apps/FileManager'));
+const Projects = lazy(() => import('@/pages/apps/Projects'));
+const Kanban = lazy(() => import('@/pages/apps/Kanban'));
+const Invoices = lazy(() => import('@/pages/apps/Invoices'));
+const InvoiceDetails = lazy(() => import('@/pages/apps/InvoiceDetails'));
+const InvoiceCreate = lazy(() => import('@/pages/apps/InvoiceCreate'));
+const UserContacts = lazy(() => import('@/pages/apps/UserContacts'));
+const UserProfile = lazy(() => import('@/pages/apps/UserProfile'));
+
+// Auth
+const Login = lazy(() => import('@/pages/auth/Login'));
+const Register = lazy(() => import('@/pages/auth/Register'));
+const Logout = lazy(() => import('@/pages/auth/Logout'));
+const RecoverPassword = lazy(() => import('@/pages/auth/RecoverPassword'));
+const CreatePassword = lazy(() => import('@/pages/auth/CreatePassword'));
+const LockScreen = lazy(() => import('@/pages/auth/LockScreen'));
+const ConfirmMail = lazy(() => import('@/pages/auth/ConfirmMail'));
+const LoginPin = lazy(() => import('@/pages/auth/LoginPin'));
+
+// Errors
+const Error404 = lazy(() => import('@/pages/errors/Error404'));
+const Error500 = lazy(() => import('@/pages/errors/Error500'));
+
+// UI Components
+const Buttons = lazy(() => import('@/pages/ui/Buttons'));
+const Cards = lazy(() => import('@/pages/ui/Cards'));
+const Accordions = lazy(() => import('@/pages/ui/Accordions'));
+const Alerts = lazy(() => import('@/pages/ui/Alerts'));
+const Avatars = lazy(() => import('@/pages/ui/Avatars'));
+const Badges = lazy(() => import('@/pages/ui/Badges'));
+const Breadcrumb = lazy(() => import('@/pages/ui/Breadcrumb'));
+const Carousel = lazy(() => import('@/pages/ui/Carousel'));
+const Collapse = lazy(() => import('@/pages/ui/Collapse'));
+const Dropdowns = lazy(() => import('@/pages/ui/Dropdowns'));
+const Grid = lazy(() => import('@/pages/ui/Grid'));
+const ListGroup = lazy(() => import('@/pages/ui/ListGroup'));
+const Modals = lazy(() => import('@/pages/ui/Modals'));
+const Notifications = lazy(() => import('@/pages/ui/Notifications'));
+const Offcanvas = lazy(() => import('@/pages/ui/Offcanvas'));
+const Pagination = lazy(() => import('@/pages/ui/Pagination'));
+const Popovers = lazy(() => import('@/pages/ui/Popovers'));
+const Progress = lazy(() => import('@/pages/ui/Progress'));
+const Spinners = lazy(() => import('@/pages/ui/Spinners'));
+const Tabs = lazy(() => import('@/pages/ui/Tabs'));
+const Tooltips = lazy(() => import('@/pages/ui/Tooltips'));
+const Typography = lazy(() => import('@/pages/ui/Typography'));
+
+// Charts
+const AreaChart = lazy(() => import('@/pages/charts/AreaChart'));
+const BarChart = lazy(() => import('@/pages/charts/BarChart'));
+const LineChart = lazy(() => import('@/pages/charts/LineChart'));
+const PieChart = lazy(() => import('@/pages/charts/PieChart'));
+const RadarChart = lazy(() => import('@/pages/charts/RadarChart'));
+const ColumnChart = lazy(() => import('@/pages/charts/ColumnChart'));
+const MixedChart = lazy(() => import('@/pages/charts/MixedChart'));
+const RadialBarChart = lazy(() => import('@/pages/charts/RadialBarChart'));
+const ScatterChart = lazy(() => import('@/pages/charts/ScatterChart'));
+const HeatmapChart = lazy(() => import('@/pages/charts/HeatmapChart'));
+
+// Forms
+const FormElements = lazy(() => import('@/pages/forms/FormElements'));
+const FormValidation = lazy(() => import('@/pages/forms/FormValidation'));
+const FormLayouts = lazy(() => import('@/pages/forms/FormLayouts'));
+
+// Tables
+const BasicTables = lazy(() => import('@/pages/tables/BasicTables'));
+const DataTables = lazy(() => import('@/pages/tables/DataTables'));
+
+// Maps
+const LeafletMaps = lazy(() => import('@/pages/maps/LeafletMaps'));
+
+// Pages
+const Starter = lazy(() => import('@/pages/pages/Starter'));
+
+// Loading component
+const Loading = () => (
+  <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '200px' }}>
+    <div className="spinner-border text-primary" role="status">
+      <span className="visually-hidden">Loading...</span>
+    </div>
+  </div>
+);
+
+const AppRoutes: React.FC = () => {
+  return (
+    <Suspense fallback={<Loading />}>
+      <Routes>
+        {/* Dashboard Layout */}
+        <Route element={<VerticalLayout title="Dashboard" />}>
+          <Route path="/" element={<Dashboard />} />
+
+          {/* Apps */}
+          <Route path="/apps/calendar" element={<Calendar />} />
+          <Route path="/apps/chat" element={<Chat />} />
+          <Route path="/apps/email" element={<Email />} />
+          <Route path="/apps/file-manager" element={<FileManager />} />
+          <Route path="/apps/projects" element={<Projects />} />
+          <Route path="/apps/kanban" element={<Kanban />} />
+          <Route path="/apps/task-details" element={<PlaceholderPage title="Task Details" />} />
+          <Route path="/apps/invoices" element={<Invoices />} />
+          <Route path="/apps/invoice-details" element={<InvoiceDetails />} />
+          <Route path="/apps/invoice-create" element={<InvoiceCreate />} />
+          <Route path="/apps/users/contacts" element={<UserContacts />} />
+          <Route path="/apps/users/profile" element={<UserProfile />} />
+          <Route path="/apps/tickets" element={<PlaceholderPage title="Tickets" />} />
+
+          {/* Pages */}
+          <Route path="/pages/starter" element={<Starter />} />
+          <Route path="/pages/pricing" element={<PlaceholderPage title="Pricing" />} />
+          <Route path="/pages/faq" element={<PlaceholderPage title="FAQ" />} />
+          <Route path="/pages/maintenance" element={<PlaceholderPage title="Maintenance" />} />
+          <Route path="/pages/timeline" element={<PlaceholderPage title="Timeline" />} />
+          <Route path="/pages/coming-soon" element={<PlaceholderPage title="Coming Soon" />} />
+
+          {/* Widgets */}
+          <Route path="/widgets" element={<PlaceholderPage title="Widgets" />} />
+
+          {/* UI Components */}
+          <Route path="/ui/accordions" element={<Accordions />} />
+          <Route path="/ui/alerts" element={<Alerts />} />
+          <Route path="/ui/avatars" element={<Avatars />} />
+          <Route path="/ui/badges" element={<Badges />} />
+          <Route path="/ui/breadcrumb" element={<Breadcrumb />} />
+          <Route path="/ui/buttons" element={<Buttons />} />
+          <Route path="/ui/cards" element={<Cards />} />
+          <Route path="/ui/carousel" element={<Carousel />} />
+          <Route path="/ui/collapse" element={<Collapse />} />
+          <Route path="/ui/dropdowns" element={<Dropdowns />} />
+          <Route path="/ui/ratios" element={<PlaceholderPage title="Ratios" />} />
+          <Route path="/ui/grid" element={<Grid />} />
+          <Route path="/ui/links" element={<PlaceholderPage title="Links" />} />
+          <Route path="/ui/list-group" element={<ListGroup />} />
+          <Route path="/ui/modals" element={<Modals />} />
+          <Route path="/ui/notifications" element={<Notifications />} />
+          <Route path="/ui/offcanvas" element={<Offcanvas />} />
+          <Route path="/ui/placeholders" element={<PlaceholderPage title="Placeholders" />} />
+          <Route path="/ui/pagination" element={<Pagination />} />
+          <Route path="/ui/popovers" element={<Popovers />} />
+          <Route path="/ui/progress" element={<Progress />} />
+          <Route path="/ui/scrollspy" element={<PlaceholderPage title="Scrollspy" />} />
+          <Route path="/ui/spinners" element={<Spinners />} />
+          <Route path="/ui/tabs" element={<Tabs />} />
+          <Route path="/ui/tooltips" element={<Tooltips />} />
+          <Route path="/ui/typography" element={<Typography />} />
+          <Route path="/ui/utilities" element={<PlaceholderPage title="Utilities" />} />
+
+          {/* Extended UI */}
+          <Route path="/extended/dragula" element={<PlaceholderPage title="Dragula" />} />
+          <Route path="/extended/sweetalerts" element={<PlaceholderPage title="Sweet Alerts" />} />
+          <Route path="/extended/ratings" element={<PlaceholderPage title="Ratings" />} />
+          <Route path="/extended/scrollbar" element={<PlaceholderPage title="Scrollbar" />} />
+
+          {/* Icons */}
+          <Route path="/icons/remix" element={<PlaceholderPage title="Remix Icons" />} />
+          <Route path="/icons/tabler" element={<PlaceholderPage title="Tabler Icons" />} />
+          <Route path="/icons/solar" element={<PlaceholderPage title="Solar Icons" />} />
+
+          {/* Charts */}
+          <Route path="/charts/area" element={<AreaChart />} />
+          <Route path="/charts/bar" element={<BarChart />} />
+          <Route path="/charts/bubble" element={<PlaceholderPage title="Bubble Charts" />} />
+          <Route path="/charts/candlestick" element={<PlaceholderPage title="Candlestick Charts" />} />
+          <Route path="/charts/column" element={<ColumnChart />} />
+          <Route path="/charts/heatmap" element={<HeatmapChart />} />
+          <Route path="/charts/line" element={<LineChart />} />
+          <Route path="/charts/mixed" element={<MixedChart />} />
+          <Route path="/charts/timeline" element={<PlaceholderPage title="Timeline Charts" />} />
+          <Route path="/charts/boxplot" element={<PlaceholderPage title="Boxplot Charts" />} />
+          <Route path="/charts/treemap" element={<PlaceholderPage title="Treemap Charts" />} />
+          <Route path="/charts/pie" element={<PieChart />} />
+          <Route path="/charts/radar" element={<RadarChart />} />
+          <Route path="/charts/radialbar" element={<RadialBarChart />} />
+          <Route path="/charts/scatter" element={<ScatterChart />} />
+          <Route path="/charts/polar-area" element={<PlaceholderPage title="Polar Area Charts" />} />
+          <Route path="/charts/sparklines" element={<PlaceholderPage title="Sparklines Charts" />} />
+          <Route path="/charts/slope" element={<PlaceholderPage title="Slope Charts" />} />
+          <Route path="/charts/funnel" element={<PlaceholderPage title="Funnel Charts" />} />
+
+          {/* Forms */}
+          <Route path="/forms/elements" element={<FormElements />} />
+          <Route path="/forms/inputmask" element={<PlaceholderPage title="Inputmask" />} />
+          <Route path="/forms/picker" element={<PlaceholderPage title="Picker" />} />
+          <Route path="/forms/select" element={<PlaceholderPage title="Select" />} />
+          <Route path="/forms/range-slider" element={<PlaceholderPage title="Range Slider" />} />
+          <Route path="/forms/validation" element={<FormValidation />} />
+          <Route path="/forms/wizard" element={<PlaceholderPage title="Form Wizard" />} />
+          <Route path="/forms/fileuploads" element={<PlaceholderPage title="File Uploads" />} />
+          <Route path="/forms/editors" element={<PlaceholderPage title="Editors" />} />
+          <Route path="/forms/layouts" element={<FormLayouts />} />
+
+          {/* Tables */}
+          <Route path="/tables/basic" element={<BasicTables />} />
+          <Route path="/tables/gridjs" element={<PlaceholderPage title="GridJS Tables" />} />
+          <Route path="/tables/datatable" element={<DataTables />} />
+
+          {/* Maps */}
+          <Route path="/maps/google" element={<PlaceholderPage title="Google Maps" />} />
+          <Route path="/maps/vector" element={<PlaceholderPage title="Vector Maps" />} />
+          <Route path="/maps/leaflet" element={<LeafletMaps />} />
+
+          {/* Layouts */}
+          <Route path="/layouts/horizontal" element={<PlaceholderPage title="Horizontal Layout" />} />
+          <Route path="/layouts/detached" element={<PlaceholderPage title="Detached Layout" />} />
+          <Route path="/layouts/full" element={<PlaceholderPage title="Full View" />} />
+          <Route path="/layouts/fullscreen" element={<PlaceholderPage title="Fullscreen View" />} />
+          <Route path="/layouts/hover" element={<PlaceholderPage title="Hover Menu" />} />
+          <Route path="/layouts/compact" element={<PlaceholderPage title="Compact Layout" />} />
+          <Route path="/layouts/icon-view" element={<PlaceholderPage title="Icon View" />} />
+        </Route>
+
+        {/* Auth Layout */}
+        <Route element={<AuthLayout />}>
+          <Route path="/auth/login" element={<Login />} />
+          <Route path="/auth/register" element={<Register />} />
+          <Route path="/auth/logout" element={<Logout />} />
+          <Route path="/auth/recover-password" element={<RecoverPassword />} />
+          <Route path="/auth/create-password" element={<CreatePassword />} />
+          <Route path="/auth/lock-screen" element={<LockScreen />} />
+          <Route path="/auth/confirm-mail" element={<ConfirmMail />} />
+          <Route path="/auth/login-pin" element={<LoginPin />} />
+
+          {/* Error pages */}
+          <Route path="/error/400" element={<Error404 />} />
+          <Route path="/error/401" element={<Error404 />} />
+          <Route path="/error/403" element={<Error404 />} />
+          <Route path="/error/404" element={<Error404 />} />
+          <Route path="/error/404-alt" element={<Error404 />} />
+          <Route path="/error/500" element={<Error500 />} />
+          <Route path="/error/503" element={<Error500 />} />
+        </Route>
+
+        {/* 404 - Catch all */}
+        <Route path="*" element={<Navigate to="/error/404" replace />} />
+      </Routes>
+    </Suspense>
+  );
+};
+
+export default AppRoutes;
